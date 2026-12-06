@@ -1,0 +1,37 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 5%;
+  background-color: #1e293b;
+  color: white;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.links a {
+  color: #e2e8f0;
+  transition: color 0.2s;
+}
+
+.links a:hover {
+  color: #60a5fa;
+}
+
+@media (max-width: 500px) {
+  .links {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+}
