@@ -1,12 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+// import { useRouter } from "next/navigation";
 import styles from "./LoginForm.module.css";
 import Link from "next/link";
 
-export default function LoginForm({ nextPath }: { nextPath: string }) {
-  const router = useRouter();
+type LoginFormProps = {
+  nextPath: string;
+};
+
+export default function LoginForm({ nextPath }: LoginFormProps) {
+  // const router = useRouter();
 
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -32,12 +36,9 @@ export default function LoginForm({ nextPath }: { nextPath: string }) {
         return;
       }
 
-      router.replace(
-        nextPath.startsWith("/") && !nextPath.startsWith("//")
-          ? nextPath
-          : "/products",
-      );
-      router.refresh();
+      const destination = nextPath.startsWith("/") ? nextPath : "/products";
+
+      window.location.href = destination;
     } catch {
       setError("Something went wrong. Please try again.");
     } finally {
@@ -88,6 +89,7 @@ export default function LoginForm({ nextPath }: { nextPath: string }) {
         <p className={styles.footer}>
           Products App · Manage your products easily
         </p>
+
         <p className={styles.footer}>
           Don`t have an account?
           <Link href="/signup">Sign up</Link>

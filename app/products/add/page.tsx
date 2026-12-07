@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
 import styles from "./addProduct.module.css";
+import AuthGuard from "@/components/AuthGuard";
 
 export default function AddProductPage() {
   const [loading, setLoading] = useState(false);
@@ -63,49 +64,51 @@ export default function AddProductPage() {
   }
 
   return (
-    <section className={styles.container}>
-      <h1 className={styles.title}>Add New Product</h1>
+    <AuthGuard>
+      <section className={styles.container}>
+        <h1 className={styles.title}>Add New Product</h1>
 
-      <form className={styles.form} onSubmit={handleSubmit}>
-        <div className={styles.field}>
-          <label htmlFor="title">Product Title</label>
-          <input
-            type="text"
-            id="title"
-            name="title"
-            placeholder="Enter product title"
-            required
-          />
-        </div>
+        <form className={styles.form} onSubmit={handleSubmit}>
+          <div className={styles.field}>
+            <label htmlFor="title">Product Title</label>
+            <input
+              type="text"
+              id="title"
+              name="title"
+              placeholder="Enter product title"
+              required
+            />
+          </div>
 
-        <div className={styles.field}>
-          <label htmlFor="price">Price</label>
-          <input
-            type="number"
-            id="price"
-            name="price"
-            placeholder="Enter price"
-            min="0"
-            required
-          />
-        </div>
+          <div className={styles.field}>
+            <label htmlFor="price">Price</label>
+            <input
+              type="number"
+              id="price"
+              name="price"
+              placeholder="Enter price"
+              min="0"
+              required
+            />
+          </div>
 
-        <div className={styles.field}>
-          <label htmlFor="description">Product Description</label>
-          <textarea
-            id="description"
-            name="description"
-            placeholder="Enter product description"
-            required
-          />
-        </div>
+          <div className={styles.field}>
+            <label htmlFor="description">Product Description</label>
+            <textarea
+              id="description"
+              name="description"
+              placeholder="Enter product description"
+              required
+            />
+          </div>
 
-        <button className={styles.button} type="submit" disabled={loading}>
-          {loading ? "Adding..." : "Add Product"}
-        </button>
-      </form>
+          <button className={styles.button} type="submit" disabled={loading}>
+            {loading ? "Adding..." : "Add Product"}
+          </button>
+        </form>
 
-      {message && <p className={styles.message}>{message}</p>}
-    </section>
+        {message && <p className={styles.message}>{message}</p>}
+      </section>
+    </AuthGuard>
   );
 }

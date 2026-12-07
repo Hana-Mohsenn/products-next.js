@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import EditForm from "./editForm";
+import AuthGuard from "@/components/AuthGuard";
 
 async function EditProductContent({
   params,
@@ -8,7 +9,11 @@ async function EditProductContent({
 }) {
   const { id } = await params;
 
-  return <EditForm id={id} />;
+  return (
+    <AuthGuard>
+      <EditForm id={id} />
+    </AuthGuard>
+  );
 }
 
 export default function EditProductPage({
