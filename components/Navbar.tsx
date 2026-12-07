@@ -9,7 +9,7 @@ export default function Navbar() {
       <div className={styles.links}>
         <Link href="/">Home</Link>
         <Link href="/products">Products</Link>
-        <Link href="/products/add">Add Product</Link>
+        <Link href="/login?next=/products/add">Add Product</Link>
       </div>
     </nav>
   );

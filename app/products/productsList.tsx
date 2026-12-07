@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import type { Product } from "./type";
@@ -15,6 +16,8 @@ function createSlug(title: string) {
 }
 
 export default function ProductsList({ products }: { products: Product[] }) {
+  const router = useRouter();
+
   const [savedProducts, setSavedProducts] = useState<Product[]>([]);
 
   useEffect(() => {
@@ -28,7 +31,15 @@ export default function ProductsList({ products }: { products: Product[] }) {
     }
   }, []);
 
-  function handleDelete(id: number) {
+  async function handleDelete(id: number) {
+    const response = await fetch("/api/session");
+
+    const data = await response.json();
+
+    if (!data.authenticated) {
+      router.push("/login?next=/products");
+      return;
+    }
     const updatedProducts = savedProducts.filter(
       (product) => product.id !== id,
     );
@@ -71,7 +82,7 @@ export default function ProductsList({ products }: { products: Product[] }) {
                 <div className={styles.actions}>
                   <Link
                     className={styles.editButton}
-                    href={`/products/edit/${product.id}`}
+                    href={`/login?next=/products/edit/${product.id}`}
                   >
                     Edit
                   </Link>
